@@ -1,10 +1,25 @@
 entries:
 
   - date: "2026-12-11"
+    version: "0.2.8.24"
+    issue: "https://github.com/BallLightningAB/balllightning/pull/64"
+    commit: TBD
+    status: completed
+    title: "chore(ci): update SARIF uploader after dependency validation"
+    details: |-
+      - Verify PR 65 main CI, zero-result Gitleaks SARIF, Vercel production, and automatic closure of both Dependabot alerts
+      - Merge PR 65 and pass two 52-route production smoke tests 145 seconds apart before rebasing PR 64 onto main
+      - Update the SARIF upload action to CodeQL Action v4.39.5
+      - Validate workflow YAML, preserved scanner behavior, the dependency audit, and localization on the rebased branch
+
+      Refs: v0.2.8.24 I3Docs I3Test #64 #65
+
+
+  - date: "2026-12-11"
     version: "0.2.8.23"
     issue: "https://github.com/BallLightningAB/balllightning/pull/65"
-    commit: TBD
-    status: in-review
+    commit: 8f1b43f1e71f6812062ec1bd6cf942a0e239fb96
+    status: completed
     title: "fix(deps): patch December dependency advisories"
     details: |-
       - Upgrade ten application and build dependencies, including TanStack Start 1.170.0 and Vite 8.4.1
