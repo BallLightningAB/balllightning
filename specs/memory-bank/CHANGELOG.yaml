@@ -1,9 +1,24 @@
 entries:
 
+  - date: "2026-12-11"
+    version: "0.2.8.23"
+    issue: "https://github.com/BallLightningAB/balllightning/pull/65"
+    commit: TBD
+    status: in-review
+    title: "fix(deps): patch December dependency advisories"
+    details: |-
+      - Upgrade ten application and build dependencies, including TanStack Start 1.170.0 and Vite 8.4.1
+      - Retain Biome 2.5.14 and Ultracite 7.8.3 because their proposed replacements fail lint checks
+      - Resolve cross-spawn, minimatch, and ws advisories with patched lockfile versions and a clean full audit
+      - Verify 393 translation keys across four locales, 11 Vitest tests, and 52 built SSR routes
+
+      Refs: v0.2.8.23 I3Fix I3Test I3Docs #65
+
+
   - date: "2026-11-27"
     version: "0.2.8.22"
     issue: "https://github.com/BallLightningAB/balllightning/pull/61"
-    commit: TBD
+    commit: 2460ee46e7539cec94db95ded6ad3c8d6f387c7d
     status: completed
     title: "docs(repo): finalize PR 61 security and production validation"
     details: |-
