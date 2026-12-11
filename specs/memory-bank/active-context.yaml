@@ -1,5 +1,5 @@
 meta:
-  release: "0.2.8.22"
+  release: "0.2.8.23"
   repo: github.com/BallLightningAB/balllightning
   project: https://github.com/users/BallLightningAB/projects/9
   pdd_version: "1.2"
@@ -13,6 +13,15 @@ meta:
   # - I3Docs / I3UI / I3Fix / I3Test / I3Biome: tags for documentation, UI polish, minor fixes, tests and Biome/tooling work not tied to a single deliverable
 roadmap:
   current:
+    - id: pr-dependency-review-2026-12-11
+      title: "Review and validate December dependency and security PRs"
+      status: in-review
+      progress_log:
+        - covers: [I3Fix, I3Test, I3Docs]
+          note: "2026-12-11: Prioritized #65 because both PRs failed the dependency audit; raised cross-spawn, minimatch, and ws floors and retained the compatible lint tools. Local audit, localization, consent tests, and build passed."
+      validation: "See specs/current-changes/pr-dependency-review-2026-12-11.md"
+      remaining_deliverables:
+        - "Verify PR #65 CI and preview over two minutes, then rebase and verify PR #64."
     - id: pr-dependency-review-2026-11-27
       title: "Review and validate dependency PR #61"
       status: done
