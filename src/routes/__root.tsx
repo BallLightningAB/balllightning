@@ -212,7 +212,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 	const isDev = import.meta.env.DEV;
 	const locale = getLocale();
 	const routerState = useRouterState();
-	const pathname = routerState.location.pathname;
+	const { pathname } = routerState.location;
 	const deLocalizedPathname =
 		deLocalizeUrl(new URL(pathname, "https://balllightning.cloud")).pathname ||
 		"/";

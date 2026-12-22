@@ -1,10 +1,11 @@
 import "@testing-library/jest-dom";
 import { cleanup } from "@testing-library/react";
-import { afterEach, vi } from "vitest";
+import { afterEach, beforeEach, vi } from "vitest";
 
 // Cleanup after each test
 afterEach(() => {
 	cleanup();
+	vi.unstubAllGlobals();
 });
 
 // Mock window.matchMedia for responsive components
@@ -22,31 +23,14 @@ Object.defineProperty(window, "matchMedia", {
 	})),
 });
 
-// Mock IntersectionObserver
-global.IntersectionObserver = class IntersectionObserver {
-	disconnect() {
-		// Mock implementation
-	}
-	observe() {
-		// Mock implementation
-	}
-	takeRecords() {
-		return [];
-	}
-	unobserve() {
-		// Mock implementation
-	}
-} as any;
+class MockObserver {
+	disconnect = vi.fn();
+	observe = vi.fn();
+	takeRecords = vi.fn(() => []);
+	unobserve = vi.fn();
+}
 
-// Mock ResizeObserver
-global.ResizeObserver = class ResizeObserver {
-	disconnect() {
-		// Mock implementation
-	}
-	observe() {
-		// Mock implementation
-	}
-	unobserve() {
-		// Mock implementation
-	}
-} as any;
+beforeEach(() => {
+	vi.stubGlobal("IntersectionObserver", MockObserver);
+	vi.stubGlobal("ResizeObserver", MockObserver);
+});

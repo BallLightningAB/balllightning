@@ -48,7 +48,7 @@ export const mockLocalStorage = {
  * Setup common mocks for tests
  */
 export function setupCommonMocks() {
-	global.localStorage = mockLocalStorage as any;
+	vi.stubGlobal("localStorage", mockLocalStorage);
 	window.matchMedia = vi.fn().mockImplementation((query) => ({
 		matches: false,
 		media: query,

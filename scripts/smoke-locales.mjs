@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { JSDOM } from "jsdom";
 
 // Run against a built preview or deployment: node scripts/smoke-locales.mjs <base-url>
-const baseUrl = process.argv[2];
+const [, , baseUrl] = process.argv;
 assert.ok(baseUrl, "Provide the base URL of a running preview or deployment");
 const locales = { en: "en", se: "sv", de: "de", fr: "fr" };
 const paths = [
@@ -21,13 +21,15 @@ const paths = [
 	"/portfolio/blightfell",
 	"/portfolio/skyscraper",
 ];
+const trailingSlash = /\/$/u;
 let checked = 0;
-for (const [prefix, locale] of Object.entries(locales)) {
+async function checkLocale([prefix, locale]) {
 	const messages = JSON.parse(
 		await readFile(new URL(`../messages/${locale}.json`, import.meta.url))
 	);
 	for (const path of paths) {
 		const localizedPath = `/${prefix}${path}`;
+		// biome-ignore lint/performance/noAwaitInLoops: Limit production traffic to one active request per locale.
 		const response = await fetch(new URL(localizedPath, baseUrl), {
 			headers: { "Accept-Language": "fr", Cookie: "locale=de" },
 			redirect: "manual",
@@ -47,7 +49,9 @@ for (const [prefix, locale] of Object.entries(locales)) {
 			`${localizedPath}: one canonical`
 		);
 		assert.equal(
-			document.querySelector('link[rel="canonical"]').href.replace(/\/$/, ""),
+			document
+				.querySelector('link[rel="canonical"]')
+				.href.replace(trailingSlash, ""),
 			`https://balllightning.cloud${localizedPath}`,
 			`${localizedPath}: canonical`
 		);
@@ -63,7 +67,7 @@ for (const [prefix, locale] of Object.entries(locales)) {
 			assert.equal(
 				document
 					.querySelector(`link[hreflang="${alternateLocale}"]`)
-					?.href.replace(/\/$/, ""),
+					?.href.replace(trailingSlash, ""),
 				`https://balllightning.cloud/${alternatePrefix}${path}`,
 				`${localizedPath}: ${alternateLocale} alternate`
 			);
@@ -85,10 +89,11 @@ for (const [prefix, locale] of Object.entries(locales)) {
 			);
 		}
 		dom.window.close();
-		checked++;
+		checked += 1;
 	}
 	console.log(`${prefix} (${locale}): ${paths.length} routes passed`);
 }
+await Promise.all(Object.entries(locales).map(checkLocale));
 console.log(
 	`${checked} localized SSR routes passed: status, language isolation, metadata, canonical, hreflang, and internal links`
 );

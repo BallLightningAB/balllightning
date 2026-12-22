@@ -20,7 +20,7 @@ export function AnalyticsMount() {
 	const ga4Id = import.meta.env.VITE_GA4;
 	const routerState = useRouterState();
 	const [isGa4Ready, setIsGa4Ready] = useState(false);
-	const pathname = routerState.location.pathname;
+	const { pathname } = routerState.location;
 	const search = routerState.location.searchStr;
 	const shouldRenderGa4 =
 		(analyticsMode === "ga4" || analyticsMode === "ga4_vercel_analytics") &&

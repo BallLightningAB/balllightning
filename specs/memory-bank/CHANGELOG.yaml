@@ -1,9 +1,23 @@
 entries:
 
   - date: "2026-12-22"
-    version: "0.2.8.25"
+    version: "0.2.8.26"
     issue: "https://github.com/BallLightningAB/balllightning/pull/67"
     commit: TBD
+    status: completed
+    title: "chore(tooling): upgrade Biome to 2.6.12 and Ultracite to 8.4.1"
+    details: |-
+      - Migrate the recommended preset and Tailwind class rule and remove the obsolete Ultracite glob override
+      - Update test mocks, label rendering, Unicode patterns and localization checks for the new rules
+      - Run Ultracite in CI after translation generation and exclude only the generated Inlang metadata from the new check
+      - Verify the audit, 393 translation keys, 11 tests, typecheck, production build and 52 localized routes
+
+      Refs: v0.2.8.26 I3Biome I3Test I3Docs #67
+
+  - date: "2026-12-22"
+    version: "0.2.8.25"
+    issue: "https://github.com/BallLightningAB/balllightning/pull/67"
+    commit: 7213890bb9b7c22713b9069b075f7029659be509
     status: completed
     title: "fix(deps): patch parser advisories and restore compatible lint tools"
     details: |-
