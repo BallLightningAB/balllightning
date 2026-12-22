@@ -64,5 +64,8 @@ jobs:
       - name: Lint
         run: pnpm run lint
 
+      - name: Check Ultracite configuration, formatting and assists
+        run: pnpm exec ultracite check
+
       - name: Build
         run: pnpm run build

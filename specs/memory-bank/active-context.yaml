@@ -1,5 +1,5 @@
 meta:
-  release: "0.2.8.25"
+  release: "0.2.8.26"
   repo: github.com/BallLightningAB/balllightning
   project: https://github.com/users/BallLightningAB/projects/9
   pdd_version: "1.2"
@@ -13,6 +13,14 @@ meta:
   # - I3Docs / I3UI / I3Fix / I3Test / I3Biome: tags for documentation, UI polish, minor fixes, tests and Biome/tooling work not tied to a single deliverable
 roadmap:
   current:
+    - id: biome-ultracite-upgrade-2026-12-22
+      title: "Complete the lint tool upgrades deferred by PR #67"
+      status: done
+      progress_log:
+        - covers: [I3Biome, I3Test, I3Docs]
+          note: "2026-12-22: Migrated to Biome 2.6.12 and Ultracite 8.4.1. Added the full Ultracite check to CI. The frozen install, audit, translations, tests, typecheck, build and all 52 local routes passed."
+      validation: "See specs/current-changes/pr-dependency-review-2026-12-22.md"
+      remaining_deliverables: []
     - id: pr-dependency-review-2026-12-22
       title: "Review and validate the dependency changes in PR #67"
       status: done

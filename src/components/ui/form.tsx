@@ -86,6 +86,7 @@ function FormItem({ className, ...props }: ComponentProps<"div">) {
 }
 
 function FormLabel({
+	children,
 	className,
 	...props
 }: ComponentProps<typeof LabelPrimitive.Root>) {
@@ -98,7 +99,9 @@ function FormLabel({
 			data-slot="form-label"
 			htmlFor={formItemId}
 			{...props}
-		/>
+		>
+			{children}
+		</Label>
 	);
 }
 

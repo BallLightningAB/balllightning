@@ -19,9 +19,7 @@ describe("Cookie Consent Storage", () => {
 
 	beforeEach(() => {
 		// Ensure window and localStorage exist
-		global.window = {
-			localStorage: localStorageMock,
-		} as any;
+		vi.stubGlobal("window", { localStorage: localStorageMock });
 	});
 
 	afterEach(() => {
@@ -63,20 +61,11 @@ describe("Cookie Consent Storage", () => {
 
 	it("returns null on server side (window undefined)", () => {
 		// Testing server-side behavior
-		global.window = undefined as any;
+		vi.stubGlobal("window", undefined);
 
 		const result = readPersistedConsentState();
 
 		expect(result).toBeNull();
-
-		// Restore window for other tests
-		global.window = {} as any;
-		global.localStorage = {
-			getItem: vi.fn(),
-			setItem: vi.fn(),
-			removeItem: vi.fn(),
-			clear: vi.fn(),
-		} as any;
 	});
 
 	it("writes accepted consent state to localStorage", () => {
@@ -99,15 +88,10 @@ describe("Cookie Consent Storage", () => {
 
 	it("does not write on server side (window undefined)", () => {
 		// Testing server-side behavior
-		global.window = undefined as any;
+		vi.stubGlobal("window", undefined);
 
 		writePersistedConsentState("accepted");
 
 		expect(localStorageMock.setItem).not.toHaveBeenCalled();
-
-		// Restore window for other tests
-		global.window = {
-			localStorage: localStorageMock,
-		} as any;
 	});
 });

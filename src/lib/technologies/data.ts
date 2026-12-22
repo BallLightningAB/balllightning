@@ -1,9 +1,5 @@
 export type TechCategory =
-	| "frontend"
-	| "backend"
-	| "deployment"
-	| "tools"
-	| "game-dev";
+	"frontend" | "backend" | "deployment" | "tools" | "game-dev";
 
 export interface PortfolioProject {
 	slug: string;

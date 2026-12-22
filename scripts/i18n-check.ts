@@ -31,7 +31,7 @@ function loadMessages(locale: string): Messages {
 }
 
 function extractPlaceholders(value: string): string[] {
-	const matches = value.match(/\{[^}]+\}/g);
+	const matches = value.match(/\{[^}]+\}/gu);
 	return matches ? matches.sort() : [];
 }
 
