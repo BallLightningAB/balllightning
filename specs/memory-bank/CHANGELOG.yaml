@@ -1,9 +1,22 @@
 entries:
 
+  - date: "2026-12-22"
+    version: "0.2.8.25"
+    issue: "https://github.com/BallLightningAB/balllightning/pull/67"
+    commit: TBD
+    status: completed
+    title: "fix(deps): patch parser advisories and restore compatible lint tools"
+    details: |-
+      - Accept 23 dependency updates and retain Biome 2.5.14 and Ultracite 7.8.3
+      - Require patched parse5 and postcss-selector-parser versions and verify the full audit
+      - Validate 393 translation keys, 11 tests, and 52 localized routes on the production build
+
+      Refs: v0.2.8.25 I3Fix I3Test I3Docs #67
+
   - date: "2026-12-11"
     version: "0.2.8.24"
     issue: "https://github.com/BallLightningAB/balllightning/pull/64"
-    commit: TBD
+    commit: 6f6585f379d3203768a8e7214fe00772c841f3a6
     status: completed
     title: "chore(ci): update SARIF uploader after dependency validation"
     details: |-
