@@ -58,10 +58,12 @@ export const Route = createFileRoute("/portfolio/shipping-api-dojo")({
 							slug: "shipping-api-dojo",
 							schemaType: "SoftwareApplication",
 							applicationCategory: "EducationalApplication",
-							operatingSystem: "Web",
+							operatingSystem: "Web, Node.js",
 							url: generateCanonical("/portfolio/shipping-api-dojo", locale),
 							dateCreated: "2026-02",
 							keywords: [
+								"shipment tracking webhooks",
+								"MCP",
 								"shipping API integration",
 								"carrier API tutorial",
 								"FedEx API",
@@ -85,12 +87,17 @@ function ShippingApiDojoPage() {
 			links={[
 				{
 					label: m.portfolio_shipping_api_dojo_link_live(),
-					url: "https://api-trainer.balllightning.cloud",
+					url: "https://shipping.apidojo.app/agents/tracking-replay.html#examples",
+					external: true,
+				},
+				{
+					label: m.portfolio_shipping_api_dojo_link_training(),
+					url: "https://shipping.apidojo.app/",
 					external: true,
 				},
 				{
 					label: m.portfolio_shipping_api_dojo_link_github(),
-					url: "https://github.com/BallLightningAB/api-trainer",
+					url: "https://github.com/BallLightningAB/shipping-api-dojo",
 					external: true,
 				},
 			]}
@@ -126,6 +133,21 @@ function ShippingApiDojoPage() {
 				<p className="text-muted-foreground leading-relaxed">
 					{m.portfolio_shipping_api_dojo_overview_body()}
 				</p>
+			</section>
+
+			<section>
+				<h2 className="mb-4 text-2xl font-bold">
+					{m.portfolio_shipping_api_dojo_audit_heading()}
+				</h2>
+				<p className="mb-4 text-muted-foreground leading-relaxed">
+					{m.portfolio_shipping_api_dojo_audit_body()}
+				</p>
+				<a
+					className="text-primary underline"
+					href="https://shipping.apidojo.app/agents/tracking-replay.html#mcp"
+				>
+					{m.portfolio_shipping_api_dojo_link_setup()}
+				</a>
 			</section>
 
 			{/* Learning Tracks */}

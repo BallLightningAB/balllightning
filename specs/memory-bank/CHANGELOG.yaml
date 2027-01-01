@@ -1,9 +1,34 @@
 entries:
 
+  - date: "2027-01-01"
+    version: "0.2.8.28"
+    issue: "https://github.com/BallLightningAB/balllightning/pull/71"
+    commit: TBD
+    status: completed
+    title: "fix(deps): require ws 8.23.4 for portfolio tests"
+    details: |-
+      - Raise the existing ws override and resolve 8.23.4 for jsdom to clear both high audit findings.
+      - Frozen install, low-threshold audit, tests, translations, typecheck, lint and build passed.
+
+      Refs: v0.2.8.28 I3Test I3Docs #71
+
+  - date: "2027-01-01"
+    version: "0.2.8.27"
+    issue: "https://github.com/BallLightningAB/shipping-api-dojo/issues/50"
+    commit: 4abb75e32d0f04f3e11f43d0b0f398fe6e08d9de
+    status: completed
+    title: "feat(portfolio): connect Shipping API Dojo to the local webhook auditor"
+    details: |-
+      - Link to the auditor examples, manual MCP setup, training and current repository.
+      - Distinguish replay from live carrier access across four languages and refresh metadata.
+      - Checked 397 translation keys, 11 tests, 52 localized routes and four links per locale.
+
+      Refs: v0.2.8.27 I3UI I3Test I3Docs BallLightningAB/shipping-api-dojo#50
+
   - date: "2026-12-22"
     version: "0.2.8.26"
     issue: "https://github.com/BallLightningAB/balllightning/pull/67"
-    commit: TBD
+    commit: 761c91d52ca5eb1c0960ba733ef4d65b1831ca71
     status: completed
     title: "chore(tooling): upgrade Biome to 2.6.12 and Ultracite to 8.4.1"
     details: |-
