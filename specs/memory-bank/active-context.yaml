@@ -1,5 +1,5 @@
 meta:
-  release: "0.2.8.27"
+  release: "0.2.8.28"
   repo: github.com/BallLightningAB/balllightning
   project: https://github.com/users/BallLightningAB/projects/9
   pdd_version: "1.2"
@@ -18,7 +18,7 @@ roadmap:
       status: done
       progress_log:
         - covers: [I3UI, I3Test, I3Docs]
-          note: "2027-01-01: Updated four project translations, direct examples, manual MCP setup and training links. Verified locally. Publication pending review."
+          note: "2027-01-01: Updated four project translations, direct examples, manual MCP setup and training links. Verified locally. PR #71 also raises the test dependency ws to 8.23.4 after two high audit findings. The local audit is clean. Publication pending review."
       validation: "See specs/current-changes/shipping-api-dojo.md"
     - id: biome-ultracite-upgrade-2026-12-22
       title: "Complete the lint tool upgrades deferred by PR #67"

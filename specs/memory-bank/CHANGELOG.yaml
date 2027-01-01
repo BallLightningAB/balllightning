@@ -1,9 +1,21 @@
 entries:
 
   - date: "2027-01-01"
+    version: "0.2.8.28"
+    issue: "https://github.com/BallLightningAB/balllightning/pull/71"
+    commit: TBD
+    status: completed
+    title: "fix(deps): require ws 8.23.4 for portfolio tests"
+    details: |-
+      - Raise the existing ws override and resolve 8.23.4 for jsdom to clear both high audit findings.
+      - Frozen install, low-threshold audit, tests, translations, typecheck, lint and build passed.
+
+      Refs: v0.2.8.28 I3Test I3Docs #71
+
+  - date: "2027-01-01"
     version: "0.2.8.27"
     issue: "https://github.com/BallLightningAB/shipping-api-dojo/issues/50"
-    commit: TBD
+    commit: 4abb75e32d0f04f3e11f43d0b0f398fe6e08d9de
     status: completed
     title: "feat(portfolio): connect Shipping API Dojo to the local webhook auditor"
     details: |-
