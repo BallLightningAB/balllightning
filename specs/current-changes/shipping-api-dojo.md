@@ -7,3 +7,7 @@ The frozen install, build, typecheck, lint, 11 tests and 397 translation keys pa
 After release, repeat the checks against balllightning.cloud before promoting articles. Keep shipping.apidojo.app as the public destination until a branded host is separately verified. No articles or social posts are included in this release.
 
 The first hosted run on [PR #71](https://github.com/BallLightningAB/balllightning/pull/71) stopped at the dependency audit. The jsdom test dependency used ws 8.23.2. Raising the existing override to ^8.23.4 resolved GHSA-8862-65x6-997w and GHSA-25qv-j4h4-x525 locally. The frozen install, low-threshold audit, tests, translation check, typecheck, lint, build and route checks passed after the change.
+
+## 2 January 2027
+
+Verified the four destinations in each language after portfolio #71 and Shipping API Dojo #61. Both guide anchors exist on replay.apidojo.app. Use that address for examples and MCP setup while retaining shipping.apidojo.app for training. No publication of articles or social drafts.
