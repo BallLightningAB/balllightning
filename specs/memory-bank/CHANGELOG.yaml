@@ -1,9 +1,21 @@
 entries:
 
+  - date: "2027-01-02"
+    version: "0.2.8.29"
+    issue: "https://github.com/BallLightningAB/shipping-api-dojo/issues/50"
+    commit: TBD
+    status: completed
+    title: "fix(portfolio): link examples and MCP setup to replay.apidojo.app"
+    details: |-
+      - Point the shared four-language project page directly to the independent auditor.
+      - Keep the course and repository links unchanged. The prior #71 release is live at 9c46375.
+
+      Refs: v0.2.8.29 I3UI I3Docs BallLightningAB/shipping-api-dojo#50
+
   - date: "2027-01-01"
     version: "0.2.8.28"
     issue: "https://github.com/BallLightningAB/balllightning/pull/71"
-    commit: TBD
+    commit: da9a472beb27a0de572e757d0094fb62a48e7749
     status: completed
     title: "fix(deps): require ws 8.23.4 for portfolio tests"
     details: |-

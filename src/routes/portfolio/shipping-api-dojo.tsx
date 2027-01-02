@@ -87,7 +87,7 @@ function ShippingApiDojoPage() {
 			links={[
 				{
 					label: m.portfolio_shipping_api_dojo_link_live(),
-					url: "https://shipping.apidojo.app/agents/tracking-replay.html#examples",
+					url: "https://replay.apidojo.app/agents/tracking-replay.html#examples",
 					external: true,
 				},
 				{
@@ -144,7 +144,7 @@ function ShippingApiDojoPage() {
 				</p>
 				<a
 					className="text-primary underline"
-					href="https://shipping.apidojo.app/agents/tracking-replay.html#mcp"
+					href="https://replay.apidojo.app/agents/tracking-replay.html#mcp"
 				>
 					{m.portfolio_shipping_api_dojo_link_setup()}
 				</a>
